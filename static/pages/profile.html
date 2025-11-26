@@ -1,0 +1,58 @@
+<section class="card page-card" data-page="profile">
+  <h2>个人资料 / Profile</h2>
+  <p class="page-hint">患者可以在此查看并更新自己的联系方式与紧急信息。 / Patients can review and update their personal contact details here.</p>
+  <div class="panel" data-role="Patient">
+    <h3>基本信息 / Basic Information</h3>
+    <form id="profile-form" class="profile-form">
+      <div class="form-row">
+        <div class="input-wrapper">
+          <label for="profile-full-name">姓名 / Full Name</label>
+          <input id="profile-full-name" type="text" placeholder="姓名 / Full Name" autocomplete="name" />
+        </div>
+        <div class="input-wrapper">
+          <label for="profile-number">患者编号 / Patient Number</label>
+          <input id="profile-number" type="text" placeholder="患者编号 / Patient Number" disabled />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="input-wrapper">
+          <label for="profile-phone">电话 / Phone</label>
+          <input id="profile-phone" type="tel" placeholder="联系电话 / Phone" autocomplete="tel" />
+        </div>
+        <div class="input-wrapper">
+          <label for="profile-email">邮箱 / Email</label>
+          <input id="profile-email" type="email" placeholder="电子邮箱 / Email" autocomplete="email" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="input-wrapper">
+          <label for="profile-address">地址 / Address</label>
+          <input id="profile-address" type="text" placeholder="联系地址 / Address" autocomplete="street-address" />
+        </div>
+        <div class="input-wrapper">
+          <label for="profile-insurance">保险号 / Insurance Number</label>
+          <input id="profile-insurance" type="text" placeholder="保险号 / Insurance Number" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="input-wrapper">
+          <label for="profile-emergency-contact">紧急联系人 / Emergency Contact</label>
+          <input id="profile-emergency-contact" type="text" placeholder="紧急联系人 / Emergency Contact" />
+        </div>
+        <div class="input-wrapper">
+          <label for="profile-emergency-phone">紧急电话 / Emergency Phone</label>
+          <input id="profile-emergency-phone" type="tel" placeholder="紧急电话 / Emergency Phone" />
+        </div>
+      </div>
+      <div class="profile-actions">
+        <button type="button" class="btn btn-primary" id="profile-save">保存更新 / Save</button>
+        <button type="button" class="btn" id="profile-refresh">刷新数据 / Refresh</button>
+      </div>
+    </form>
+    <p class="help-text" id="profile-updated-at"></p>
+  </div>
+  <div class="panel hidden" data-role="Patient" id="profile-empty">
+    <p>尚未找到您的患者档案。如有问题请联系管理员。/ No patient record found. Please contact administrator.</p>
+  </div>
+</section>
+

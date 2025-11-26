@@ -1,0 +1,34 @@
+<section class="card page-card">
+  <h2>药品目录 / Drug Catalog</h2>
+  <div class="grid panels">
+    <div class="panel">
+      <h3>创建分类 / Create Category</h3>
+      <div class="form-row">
+        <input id="cat-name" placeholder="分类名称 / Category Name" />
+        <input id="cat-code" placeholder="分类编号 / Category Code" />
+      </div>
+      <button type="button" id="create-category">创建分类 / Create</button>
+    </div>
+    <div class="panel">
+      <h3>创建药品 / Create Drug</h3>
+      <div class="form-row">
+        <input id="drug-name" placeholder="药品名称 / Drug Name" />
+        <input id="drug-code" placeholder="药品代码 / Drug Code" />
+        <select id="drug-category-id">
+          <option value="">请选择分类 / Select category</option>
+        </select>
+        <input id="drug-unit" placeholder="单位（例如 盒）/ Unit (e.g. box)" />
+      </div>
+      <div class="checkbox-row">
+        <label class="checkbox">
+          <input id="drug-rx" type="checkbox" />
+          <span></span>
+        </label>
+        <span>处方药 / Prescription Only</span>
+      </div>
+      <button type="button" id="create-drug">创建药品 / Create</button>
+    </div>
+  </div>
+</section>
+
+

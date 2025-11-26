@@ -1,0 +1,130 @@
+<section class="card page-card" data-page="prescriptions">
+  <h2>处方 / Prescriptions</h2>
+  <p id="rx-role-hint" class="page-hint"></p>
+  <div class="grid panels" data-role="Admin,Doctor">
+    <div class="panel" data-role="Admin,Doctor">
+      <h3>创建患者 / Create Patient</h3>
+      <div class="form-row">
+        <input id="pat-no" placeholder="患者编号 / Patient No." />
+        <input id="pat-name" placeholder="姓名 / Full Name" />
+      </div>
+      <button type="button" id="create-patient">创建患者 / Create</button>
+    </div>
+    <div class="panel" data-role="Admin">
+      <h3>创建医生 / Create Doctor</h3>
+      <div class="form-row">
+        <input id="doc-no" placeholder="医生编号 / Doctor No." />
+        <input id="doc-name" placeholder="姓名 / Full Name" />
+      </div>
+      <button type="button" id="create-doctor">创建医生 / Create</button>
+    </div>
+    <div class="panel" data-role="Admin,Doctor">
+      <h3>创建处方 / Create Prescription</h3>
+      <div class="form-row">
+        <div class="input-wrapper">
+          <input id="rx-patient-id" type="text" placeholder="患者 / Patient (姓名或编号)" autocomplete="off" />
+          <div class="input-hint hidden" id="rx-patient-hint"></div>
+          <div class="autocomplete-panel hidden" id="rx-patient-panel"></div>
+        </div>
+        <div class="input-wrapper">
+          <input id="rx-doctor-id" type="text" placeholder="医生 / Doctor (姓名或编号)" autocomplete="off" />
+          <div class="input-hint hidden" id="rx-doctor-hint"></div>
+          <div class="autocomplete-panel hidden" id="rx-doctor-panel"></div>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="input-wrapper">
+          <input id="rx-drug-id" type="text" placeholder="药品 / Drug (名称或编码)" autocomplete="off" />
+          <div class="input-hint hidden" id="rx-drug-hint"></div>
+          <div class="autocomplete-panel hidden" id="rx-drug-panel"></div>
+        </div>
+        <input id="rx-qty" type="number" min="1" placeholder="数量 / Quantity" />
+      </div>
+      <input id="rx-diag" placeholder="诊断 / Diagnosis" />
+      <button type="button" id="create-rx">创建处方 / Create</button>
+    </div>
+  </div>
+  <div class="panel" data-role="Admin,Pharmacist">
+    <h3>发药 / Dispense</h3>
+    <div class="form-row">
+      <input id="dispense-rx-id" type="number" placeholder="处方ID / Prescription ID" />
+    </div>
+    <button type="button" id="dispense">对该处方发药 / Dispense</button>
+  </div>
+  <div class="panel">
+    <h3>处方列表 / Prescription List</h3>
+    <div class="table-toolbar">
+      <div class="toolbar-group">
+        <input type="search" id="rx-search" placeholder="搜索处方号、患者或医生 / Search prescription number, patient or doctor" />
+        <select id="rx-status">
+          <option value="all">全部状态 / All statuses</option>
+          <option value="pending">待处理 / Pending</option>
+          <option value="partially_filled">部分发药 / Partially Filled</option>
+          <option value="filled">已完成 / Filled</option>
+          <option value="cancelled">已取消 / Cancelled</option>
+        </select>
+      </div>
+      <div class="toolbar-group">
+        <select id="rx-page-size">
+          <option value="10">每页 10 条 / 10 per page</option>
+          <option value="20">每页 20 条 / 20 per page</option>
+          <option value="50">每页 50 条 / 50 per page</option>
+        </select>
+        <button type="button" class="btn" id="rx-refresh">刷新 / Refresh</button>
+      </div>
+    </div>
+    <div class="table-responsive">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>处方号 / Number</th>
+            <th>患者 / Patient</th>
+            <th>医生 / Doctor</th>
+            <th>状态 / Status</th>
+            <th>开具日期 / Date</th>
+            <th>操作 / Actions</th>
+          </tr>
+        </thead>
+        <tbody id="rx-table-body">
+          <tr><td colspan="6">正在加载处方数据 / Loading prescriptions…</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-pagination">
+      <div id="rx-pagination-info">显示 0 条 / Showing 0 records</div>
+      <div class="pagination-controls">
+        <button type="button" class="btn" id="rx-prev">上一页 / Previous</button>
+        <button type="button" class="btn" id="rx-next">下一页 / Next</button>
+      </div>
+    </div>
+  </div>
+  <div class="panel" data-role="Admin">
+    <h3>编辑处方 / Edit Prescription</h3>
+    <p class="help-text" id="rx-form-hint">请选择一张处方进行编辑 / Select a prescription to edit</p>
+    <div class="form-row">
+      <input id="rx-form-number" placeholder="处方号 / Prescription number" disabled />
+      <input id="rx-form-patient" placeholder="患者 / Patient" disabled />
+      <input id="rx-form-doctor" placeholder="医生 / Doctor" disabled />
+    </div>
+    <div class="form-row">
+      <select id="rx-form-status">
+        <option value="pending">待处理 / Pending</option>
+        <option value="partially_filled">部分发药 / Partially Filled</option>
+        <option value="filled">已完成 / Filled</option>
+        <option value="cancelled">已取消 / Cancelled</option>
+      </select>
+      <textarea id="rx-form-diagnosis" placeholder="诊断 / Diagnosis"></textarea>
+      <textarea id="rx-form-notes" placeholder="备注 / Notes"></textarea>
+    </div>
+    <div>
+      <strong>处方明细 / Prescription items</strong>
+      <ul id="rx-form-items"></ul>
+    </div>
+    <div class="auth-actions">
+      <button type="button" class="btn btn-primary" id="rx-save">保存修改 / Save</button>
+      <button type="button" class="btn" id="rx-cancel">取消选择 / Cancel</button>
+      <button type="button" class="btn btn-danger" id="rx-delete">删除处方 / Delete</button>
+    </div>
+  </div>
+</section>
+

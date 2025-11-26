@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>HDLS 集成测试台 / Hospital Drug Library System</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-eval'; connect-src 'self'; base-uri 'none'; form-action 'self'"> 
+  <link rel="stylesheet" href="/static/css/style.css?v=20251117-3" />
+</head>
+<body>
+  <header>
+    <h1>医院药品系统 - 集成测试台 / Hospital Drug System - Integration Console</h1>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div id="user-info">未登录 / Not signed in</div>
+      <button class="btn hidden" id="logout-btn" type="button">退出 / Logout</button>
+    </div>
+  </header>
+
+  <section id="auth">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="brand-title">统一身份认证 / Unified Identity Authentication</div>
+      </div>
+      <form id="login-form" class="auth-form" novalidate>
+        <input id="login-username" autocomplete="username" placeholder="请输入用户名 / Username" />
+        <input id="login-password" type="password" autocomplete="current-password" placeholder="请输入登录密码 / Password" />
+        <div id="login-error" class="field-error hidden"></div>
+        <div class="auth-actions">
+          <button class="btn btn-primary" id="login-btn" type="submit">登录 / Login</button>
+        </div>
+        <div class="auth-links">
+          <button class="link-btn" type="button" id="go-register">没有账户？患者注册 / Register as Patient</button>
+        </div>
+      </form>
+    </div>
+    <div id="auth-extra"></div>
+  </section>
+
+  <div id="app-layout" class="layout hidden">
+    <aside id="nav" class="sidenav">
+      <div class="menu" id="nav-menu">
+        <!-- 动态渲染菜单 / Menu rendered dynamically -->
+      </div>
+    </aside>
+    <main id="content" class="content">
+      <div id="app"></div>
+    </main>
+  </div>
+
+  <footer>
+    <span>安全提示：本页面与 API 同源，使用 Session + CSRF 防护；所有输出均转义显示。/ Security: Same-origin with API, Session + CSRF enabled; all outputs are escaped.</span>
+  </footer>
+
+  <script src="/static/js/app.js?v=20251117-3"></script>
+</body>
+</html>
+

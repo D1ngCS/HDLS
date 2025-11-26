@@ -1,0 +1,54 @@
+<section class="card page-card">
+  <h2>首页 / Home</h2>
+  <div class="panel">
+    <h3>药品目录概览 / Drug Catalog Overview</h3>
+    <div class="table-toolbar">
+      <div class="toolbar-group">
+        <input type="search" id="drug-search" placeholder="搜索药品名称或编码 / Search name or code" />
+        <select id="drug-filter-prescription">
+          <option value="all">全部类型 / All types</option>
+          <option value="rx">处方药 / Prescription</option>
+          <option value="otc">非处方药 / Non-prescription</option>
+        </select>
+        <select id="drug-filter-category">
+          <option value="all">全部分类 / All categories</option>
+        </select>
+      </div>
+      <div class="toolbar-group">
+        <select id="drug-page-size">
+          <option value="10">每页 10 条 / 10 per page</option>
+          <option value="20">每页 20 条 / 20 per page</option>
+          <option value="50">每页 50 条 / 50 per page</option>
+        </select>
+        <button type="button" class="btn" id="drug-refresh">刷新 / Refresh</button>
+      </div>
+    </div>
+    <div class="table-responsive">
+      <table class="data-table" id="drug-table">
+        <thead>
+          <tr>
+            <th>药品ID / ID</th>
+            <th>名称 / Name</th>
+            <th>编码 / Code</th>
+            <th>分类 / Category</th>
+            <th>单位 / Unit</th>
+            <th>类型 / Type</th>
+            <th>库存总量 / Total Stock</th>
+            <th>批次数 / Batches</th>
+          </tr>
+        </thead>
+        <tbody id="drug-table-body">
+          <tr><td colspan="8">正在加载数据 / Loading data…</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-pagination">
+      <div id="drug-pagination-info">显示 0 条 / Showing 0 records</div>
+      <div class="pagination-controls">
+        <button type="button" class="btn" id="drug-prev">上一页 / Previous</button>
+        <button type="button" class="btn" id="drug-next">下一页 / Next</button>
+      </div>
+    </div>
+  </div>
+</section>
+

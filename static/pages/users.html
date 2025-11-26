@@ -1,0 +1,78 @@
+<section class="card page-card">
+  <h2>用户管理 / User Management</h2>
+  <div class="panel">
+    <h3>用户列表 / User List</h3>
+    <div class="table-toolbar">
+      <div class="toolbar-group">
+        <input type="search" id="user-search" placeholder="搜索用户名或邮箱 / Search username or email" />
+        <select id="user-status">
+          <option value="all">全部状态 / All statuses</option>
+          <option value="active">启用 / Active</option>
+          <option value="inactive">停用 / Inactive</option>
+        </select>
+      </div>
+      <div class="toolbar-group">
+        <select id="user-page-size">
+          <option value="10">每页 10 条 / 10 per page</option>
+          <option value="20">每页 20 条 / 20 per page</option>
+          <option value="50">每页 50 条 / 50 per page</option>
+        </select>
+        <button type="button" class="btn" id="user-refresh">刷新 / Refresh</button>
+      </div>
+    </div>
+    <div class="table-responsive">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>用户名 / Username</th>
+            <th>姓名 / Name</th>
+            <th>邮箱 / Email</th>
+            <th>角色 / Roles</th>
+            <th>状态 / Status</th>
+            <th>操作 / Actions</th>
+          </tr>
+        </thead>
+        <tbody id="user-table-body">
+          <tr><td colspan="6">正在加载用户数据 / Loading users…</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-pagination">
+      <div id="user-pagination-info">显示 0 条 / Showing 0 records</div>
+      <div class="pagination-controls">
+        <button type="button" class="btn" id="user-prev">上一页 / Previous</button>
+        <button type="button" class="btn" id="user-next">下一页 / Next</button>
+      </div>
+    </div>
+  </div>
+  <div class="panel">
+    <h3>编辑用户 / Edit User</h3>
+    <p class="help-text" id="user-form-hint">请选择一名用户进行编辑 / Select a user to edit</p>
+    <div class="form-row">
+      <input id="user-form-username" placeholder="用户名 / Username" disabled />
+      <input id="user-form-email" placeholder="邮箱 / Email" />
+      <input id="user-form-first-name" placeholder="名 / First name" />
+      <input id="user-form-last-name" placeholder="姓 / Last name" />
+    </div>
+    <div class="form-row">
+      <select id="user-form-groups" class="multi-select" multiple size="5"></select>
+      <div class="checkbox-row">
+        <label class="checkbox">
+          <input id="user-form-active" type="checkbox" />
+          <span></span>
+        </label>
+        <span>账号启用 / Active</span>
+      </div>
+    </div>
+    <div class="form-row">
+      <input id="user-form-password" type="password" placeholder="重置密码（留空不修改）/ Reset password (leave blank to keep)" />
+    </div>
+    <div class="auth-actions">
+      <button type="button" class="btn btn-primary" id="user-save">保存修改 / Save</button>
+      <button type="button" class="btn" id="user-cancel">取消选择 / Cancel</button>
+      <button type="button" class="btn btn-danger" id="user-delete">删除用户 / Delete</button>
+    </div>
+  </div>
+</section>
+
+

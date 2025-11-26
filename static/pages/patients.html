@@ -1,0 +1,53 @@
+<section class="card page-card" data-page="patients">
+  <h2>患者信息 / Patient Directory</h2>
+  <p class="page-hint">医生与管理员可以在此查看患者详细资料。/ Doctors and admins can review patient profiles here.</p>
+  <div class="grid split">
+    <div class="panel">
+      <h3>患者列表 / Patient List</h3>
+      <div class="table-toolbar">
+        <div class="toolbar-group">
+          <input type="search" id="patient-search" placeholder="搜索姓名、编号或联系方式 / Search by name, number or contact" />
+        </div>
+        <div class="toolbar-group">
+          <select id="patient-page-size">
+            <option value="10">每页 10 条 / 10 per page</option>
+            <option value="20">每页 20 条 / 20 per page</option>
+            <option value="50">每页 50 条 / 50 per page</option>
+          </select>
+          <button type="button" class="btn" id="patient-refresh">刷新 / Refresh</button>
+        </div>
+      </div>
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>患者编号 / Number</th>
+              <th>姓名 / Full Name</th>
+              <th>门户账号 / Portal Account</th>
+              <th>联系电话 / Phone</th>
+              <th>保险号 / Insurance</th>
+              <th>操作 / Actions</th>
+            </tr>
+          </thead>
+          <tbody id="patient-table-body">
+            <tr><td colspan="6">正在加载患者数据 / Loading patients…</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-pagination">
+        <div id="patient-pagination-info">显示 0 条 / Showing 0 records</div>
+        <div class="pagination-controls">
+          <button type="button" class="btn" id="patient-prev">上一页 / Previous</button>
+          <button type="button" class="btn" id="patient-next">下一页 / Next</button>
+        </div>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>患者详情 / Patient Detail</h3>
+      <div id="patient-detail" class="patient-detail">
+        <p>请选择患者以查看详细信息 / Select a patient to view details.</p>
+      </div>
+    </div>
+  </div>
+</section>
+

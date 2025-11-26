@@ -1,0 +1,107 @@
+<section class="card page-card">
+  <h2>库存 / Inventory</h2>
+  <div class="grid panels">
+    <div class="panel">
+      <h3>创建供应商 / Create Supplier</h3>
+      <div class="form-row">
+        <input id="sup-name" placeholder="供应商名称 / Supplier Name" />
+        <input id="sup-code" placeholder="供应商代码 / Supplier Code" />
+      </div>
+      <button type="button" id="create-supplier">创建供应商 / Create</button>
+    </div>
+    <div class="panel">
+      <h3>入库 / Inbound</h3>
+      <div class="form-row">
+        <div class="input-wrapper">
+          <input id="in-drug-id" type="text" placeholder="药品 / Drug (名称或编码)" autocomplete="off" />
+          <div class="input-hint hidden" id="in-drug-hint"></div>
+          <div class="autocomplete-panel hidden" id="in-drug-panel"></div>
+        </div>
+        <div class="input-wrapper">
+          <input id="in-supplier-id" type="text" placeholder="供应商 / Supplier (名称或编码)" autocomplete="off" />
+          <div class="input-hint hidden" id="in-supplier-hint"></div>
+          <div class="autocomplete-panel hidden" id="in-supplier-panel"></div>
+        </div>
+        <input id="in-batch" placeholder="批次号 / Batch Number" />
+        <input id="in-qty" type="number" placeholder="数量 / Quantity" />
+        <input id="in-unit-cost" placeholder="单位成本（如 3.20）/ Unit Cost (e.g. 3.20)" />
+        <input id="in-total-cost" placeholder="总成本（如 320.00）/ Total Cost (e.g. 320.00)" />
+        <input id="in-mfg" placeholder="生产日期 YYYY-MM-DD / Manufacturing Date" />
+        <input id="in-exp" placeholder="过期日期 YYYY-MM-DD / Expiry Date" />
+      </div>
+      <button type="button" id="inbound">执行入库 / Submit Inbound</button>
+    </div>
+    <div class="panel">
+      <h3>单条出库 / Single Outbound</h3>
+      <div class="form-row">
+        <div class="input-wrapper">
+          <input id="outbound-drug-id" type="text" placeholder="药品 / Drug (名称或编码)" autocomplete="off" />
+          <div class="input-hint hidden" id="outbound-drug-hint"></div>
+          <div class="autocomplete-panel hidden" id="outbound-drug-panel"></div>
+        </div>
+        <input id="outbound-qty" type="number" placeholder="出库数量 / Quantity" />
+        <input id="outbound-dispensed-to" placeholder="领用人（可选）/ Dispensed to (optional)" />
+        <input id="outbound-department" placeholder="部门（可选）/ Department (optional)" />
+      </div>
+      <div class="form-row">
+        <input id="outbound-reason" placeholder="出库原因（可选）/ Reason (optional)" />
+        <input id="outbound-notes" placeholder="备注（可选）/ Notes (optional)" />
+      </div>
+      <button type="button" id="outbound-submit">执行出库 / Submit Outbound</button>
+    </div>
+    <div class="panel">
+      <h3>批量出库 / Bulk Outbound</h3>
+      <textarea id="bulk-outbound-input" class="bulk-textarea" placeholder="每行一条记录，格式：药品ID,数量,备注（可选）&#10;示例：101,5,急诊科补货"></textarea>
+      <button type="button" id="bulk-outbound-btn">批量出库 / Run Batch Outbound</button>
+      <p class="help-text">系统将按行顺序依次执行，遇到错误会跳过并在提示中告知。/ Each line will be processed sequentially; errors will be reported but other lines continue.</p>
+    </div>
+  </div>
+  <div class="panel">
+    <h3>库存批次 / Inventory Batches</h3>
+    <div class="table-toolbar">
+      <div class="toolbar-group">
+        <input type="search" id="inventory-search" placeholder="搜索批次号或药品名称 / Search batch or drug" />
+        <select id="inventory-status">
+          <option value="all">全部状态 / All statuses</option>
+          <option value="active">在库 / Active</option>
+          <option value="expired">已过期 / Expired</option>
+          <option value="recalled">召回 / Recalled</option>
+          <option value="damaged">损坏 / Damaged</option>
+        </select>
+      </div>
+      <div class="toolbar-group">
+        <select id="inventory-page-size">
+          <option value="10">每页 10 条 / 10 per page</option>
+          <option value="20">每页 20 条 / 20 per page</option>
+          <option value="50">每页 50 条 / 50 per page</option>
+        </select>
+        <button type="button" class="btn" id="inventory-refresh">刷新 / Refresh</button>
+      </div>
+    </div>
+    <div class="table-responsive">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>批次号 / Batch</th>
+            <th>药品 / Drug</th>
+            <th>供应商 / Supplier</th>
+            <th>库存数量 / Quantity</th>
+            <th>状态 / Status</th>
+            <th>到期日 / Expiry</th>
+          </tr>
+        </thead>
+        <tbody id="inventory-table-body">
+          <tr><td colspan="6">正在加载库存数据 / Loading inventory…</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-pagination">
+      <div id="inventory-pagination-info">显示 0 条 / Showing 0 records</div>
+      <div class="pagination-controls">
+        <button type="button" class="btn" id="inventory-prev">上一页 / Previous</button>
+        <button type="button" class="btn" id="inventory-next">下一页 / Next</button>
+      </div>
+    </div>
+  </div>
+</section>
+
