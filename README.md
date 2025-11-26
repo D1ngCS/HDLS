@@ -34,6 +34,7 @@
 
 - **Value proposition**: enforce RBAC + audit logging so “the right drug reaches the right patient at the right time,” while maintaining stock consistency under high concurrency (details in `AAA_project_documents/English/03_SRS_EN.md` and `CN/TEAM3_数据库设计_初稿.md`).
 - **Demo storyline**: Admin seeds catalog → Doctor creates Rx → Pharmacist dispenses → Patient confirms → Audit review. Script `scripts/smoke_test.sh` walks through this loop automatically.
+- **Source repository**: [`https://github.com/D1ngCS/HDLS`](https://github.com/D1ngCS/HDLS)
 
 ---
 
@@ -84,7 +85,7 @@ Works on macOS, Windows, Linux. Configure `.env` for DB credentials. Default loc
 ## 4. Quick Start
 1. **Clone**
    ```bash
-   git clone <repository-url> hdls && cd hdls
+   git clone https://github.com/D1ngCS/HDLS.git hdls && cd hdls
    ```
 2. **Create virtual env**
    - venv

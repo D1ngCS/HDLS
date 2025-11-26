@@ -3,6 +3,8 @@
 ## Submission Letter
 TEAM 3 — Hospital Drug Library System (HDLS)
 
+Repository: [`https://github.com/D1ngCS/HDLS`](https://github.com/D1ngCS/HDLS)
+
 ---
 
 ## Cover Sheet

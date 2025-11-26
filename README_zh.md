@@ -34,6 +34,7 @@
 
 - **价值主张**：借助 RBAC + 审计日志确保“正确的药在正确时间送达正确的患者”，并通过事务 + 锁提升高并发场景下的库存一致性（参见 `AAA_project_documents/CN/TEAM3_SRS_初稿.md` 与 `TEAM3_数据库设计_初稿.md`）。
 - **演示路径**：管理员建档 → 医生开方 → 药师发药 → 患者确认 → 审计回放，可用 `scripts/smoke_test.sh` 自动跑通。
+- **代码仓库**：[`https://github.com/D1ngCS/HDLS`](https://github.com/D1ngCS/HDLS)
 
 ---
 
@@ -77,7 +78,7 @@
 ## 4. 快速开始
 1. 克隆与进入项目
    ```bash
-   git clone <repository-url> hdls && cd hdls
+   git clone https://github.com/D1ngCS/HDLS.git hdls && cd hdls
    ```
 2. 创建虚拟环境  
    venv：

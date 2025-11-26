@@ -12,3 +12,4 @@
   - Weng Ding Xian (ID: 2220598) — DevOps & Deployment Engineer
   - Fang Kai Wen (ID: 2220606) — Test Lead
   - Fan Rui Xuan (ID: 2220600) — Security & Compliance Engineer
+- Repository: [`https://github.com/D1ngCS/HDLS`](https://github.com/D1ngCS/HDLS)

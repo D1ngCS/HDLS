@@ -1,5 +1,7 @@
 # TEAM 3 Meeting Log — 2025-11-14
 
+GitHub repository: [`https://github.com/D1ngCS/HDLS`](https://github.com/D1ngCS/HDLS)
+
 ## Meeting Details
 - **Date**: 2025-11-14 (Fri)
 - **Time**: 20:00–21:15 CST

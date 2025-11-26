@@ -8,7 +8,7 @@
 
 ## 1. Clone & Enter Project
 ```bash
-git clone <repository-url> hdls
+git clone https://github.com/D1ngCS/HDLS.git hdls
 cd hdls
 ```
 
